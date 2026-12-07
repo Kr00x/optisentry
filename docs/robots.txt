@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://kr00x.github.io/optisentry/sitemap.xml

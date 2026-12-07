@@ -1,0 +1,453 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; manifest-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>OptiSentry: answers from your technical documents, with the page to prove it</title>
+  <meta name="description" content="OptiSentry answers questions about datasheets, circuit diagrams, drawings and scanned reports, including values that only exist in a chart, and shows the page each answer comes from. It runs on your own server. Free pilot for machine builders.">
+  <meta name="theme-color" content="#0c1d15">
+  <link rel="canonical" href="https://kr00x.github.io/optisentry/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OptiSentry">
+  <meta property="og:title" content="OptiSentry: ask your technical documents">
+  <meta property="og:description" content="Values from charts, wiring diagrams, drawings and scans, with the source page one click away. Runs on your own server. Free pilot for machine builders.">
+  <meta property="og:url" content="https://kr00x.github.io/optisentry/">
+  <meta property="og:image" content="https://kr00x.github.io/optisentry/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="OptiSentry answers a question from a datasheet chart: 800 ohms, with the exact point on page 2.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/brand/compass.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css?v=1">
+  <script src="assets/boot.js?v=1"></script>
+  <script src="assets/main.js?v=1" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav-wrap" id="nav">
+    <nav class="nav glass" aria-label="Main">
+      <a class="brand" href="#top" aria-label="OptiSentry, back to top">
+        <img src="assets/brand/compass.svg" alt="" width="28" height="28">
+        <span>OptiSentry</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#reads">What it reads</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#server">Your server</a></li>
+        <li><a href="#results">Results</a></li>
+        <li><a href="#team">Who we are</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a class="btn btn--primary btn--small nav__cta" href="#pilot">Free pilot</a>
+      <details class="menu">
+        <summary aria-label="Menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+        </summary>
+        <div class="menu__sheet glass">
+          <a href="#reads">What it reads</a>
+          <a href="#how">How it works</a>
+          <a href="#library">Library</a>
+          <a href="#server">Your server</a>
+          <a href="#results">Results</a>
+          <a href="#team">Who we are</a>
+          <a href="#faq">FAQ</a>
+          <a class="btn btn--primary" href="#pilot">Become a pilot partner</a>
+        </div>
+      </details>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero stage" id="top" data-tone="dark" aria-labelledby="hero-title">
+      <div class="hero__copy">
+        <h1 id="hero-title">Ask your technical documents. <span>Get the value. See the page.</span></h1>
+        <p class="hero__lead">OptiSentry reads datasheets, circuit diagrams, drawings and scans, even values that only exist in a chart. It runs on your own server, so your drawings never leave the company.</p>
+        <div class="actions actions--center">
+          <a class="btn btn--primary" href="#pilot">Become a pilot partner</a>
+          <a class="btn btn--glass glass glass--dark" href="#how">See how it works
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <figure class="demo" id="demo" aria-labelledby="demo-caption">
+        <div class="demo__frame" id="demo-frame">
+          <div class="demo__page" id="demo-page">
+            <img id="demo-img" src="assets/img/pt300-page2.webp" srcset="assets/img/pt300-page2-1200.webp 1200w, assets/img/pt300-page2.webp 2400w" sizes="(max-width: 1100px) 94vw, 1040px" width="2400" height="1423" fetchpriority="high" alt="Page 2 of a datasheet for the PT-300 pressure transmitter: a load diagram where the maximum load resistance rises from 0 ohms at 8 volts to 1200 ohms at 32 volts. At 24 volts it is 800 ohms.">
+            <span class="demo__point" aria-hidden="true"></span>
+            <div class="loupe" id="loupe" aria-hidden="true"><div class="loupe__lens" id="loupe-lens"></div></div>
+          </div>
+          <svg class="leader" id="leader" aria-hidden="true" focusable="false"><path id="leader-path" d=""/></svg>
+
+          <div class="search glass" id="search">
+            <svg class="search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <p class="search__text"><span class="visually-hidden">Question: With a 24 V supply, what is the maximum load resistance of the PT-300 with 4 to 20 mA output?</span><span id="question" aria-hidden="true">With a 24 V supply, what is the maximum load resistance of the PT-300 with 4 to 20 mA output?</span><span class="caret" aria-hidden="true"></span></p>
+            <span class="search__progress" aria-hidden="true"></span>
+          </div>
+
+          <div class="answer glass" id="answer">
+            <span class="answer__label">Answer</span>
+            <strong class="answer__value">800&nbsp;Ω</strong>
+            <span class="answer__source">PT-300 datasheet, page 2, Fig. 3</span>
+            <span class="answer__note">Read from the load diagram at 24&nbsp;V</span>
+          </div>
+        </div>
+        <figcaption id="demo-caption"><span>Demo document: a fictional PT-300 datasheet. The answer was recorded in our test runs.</span> <button class="replay" type="button" id="replay" hidden>Ask again</button></figcaption>
+      </figure>
+
+      <ul class="hero__facts" aria-label="At a glance">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14l8-8"/></svg>Runs on your own server</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14l8-8"/></svg>Questions in English or German</li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5 8 14l8-8"/></svg>Every document answer names its page</li>
+      </ul>
+    </section>
+
+    <section class="problem section" id="why" data-tone="light" aria-labelledby="why-title">
+      <div class="wrap narrow">
+        <h2 id="why-title">The value is on page&nbsp;2. In a chart. <span>Your search can't see it.</span></h2>
+        <p class="statement">Text search reads words. The numbers a technician needs often sit in load diagrams, wiring sheets, dimension drawings and scanned redlines. So people scroll through PDFs, ask the one colleague who knows, or guess.</p>
+        <div class="evidence">
+          <p>About <strong>25&nbsp;%</strong> of engineers' non-value-added time goes to searching for information, and they work with outdated information about 20&nbsp;% of the time. <a class="cite" href="https://www.wevolver.com/article/the-engineering-productivity-crisis" target="_blank" rel="noopener noreferrer">Dassault Systèmes and Tech-Clarity, via Wevolver</a></p>
+          <p>Top service organisations reach a first-time fix rate of <strong>86&nbsp;%</strong>, bottom performers 53&nbsp;%. The difference is knowledge at the machine. <a class="cite" href="https://24x7mag.com/maintenance-strategies/asset-management/third-party-repair/ai-enabling-39-faster-repairs-field-service-report-shows" target="_blank" rel="noopener noreferrer">Aquant Field Service Benchmark 2025, via 24x7</a></p>
+          <p>Around <strong>a quarter</strong> of the people in German machinery and plant engineering will retire in the coming years. What they know about your machines should not leave with them. <a class="cite" href="https://www.ingenieur.de/karriere/bildung/maschinenbauer-setzen-auf-junge-ingenieure-mit-ki-kompetenz/" target="_blank" rel="noopener noreferrer">VDMA, via ingenieur.de, August 2026</a></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="reads section" id="reads" data-tone="light" aria-labelledby="reads-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="reads-title">Built for the pages other tools skip.</h2>
+          <p>Connections in circuit diagrams, handwritten changes on scanned prints, dimensions in drawings, values in charts. OptiSentry reads them after upload and keeps the page next to the answer.</p>
+        </div>
+      </div>
+      <div class="gallery" id="gallery">
+        <ol class="gallery__track" id="gallery-track" tabindex="0" aria-label="Example questions on demo documents. Scroll sideways for more.">
+          <li class="slide">
+            <div class="slide__paper"><img src="assets/img/wiring-g2-note.webp" width="1300" height="1112" loading="lazy" decoding="async" alt="Circuit diagram sheet 6 of the TB-200 test bench: DC/DC converter G2 and a note that transmitter B2 is supplied with 5 volts from G2 only and must never be connected to 24 volts."></div>
+            <dl class="qa">
+              <div><dt>Asked</dt><dd>The 5&nbsp;V supply of the test bench is down. Can the pilot-pressure transmitter run from the +24&nbsp;V sensor rail meanwhile?</dd></div>
+              <div><dt>Answer</dt><dd class="qa__answer">No. B2 is a ratiometric PT-325 and is supplied with 5&nbsp;V from G2 only.</dd></div>
+              <div><dt>Source</dt><dd>TB-200 circuit diagrams, sheet 6, with the I/O list</dd></div>
+            </dl>
+          </li>
+          <li class="slide">
+            <div class="slide__paper"><img src="assets/img/redline-f15.webp" width="1226" height="1300" loading="lazy" decoding="async" alt="Scanned as-built redline of the TB-200 power supply sheet: fuse F15 crossed out from T 1 A and changed to T 2 A by hand, with a blue as-built stamp."></div>
+            <dl class="qa">
+              <div><dt>Asked</dt><dd>How many of the fuses F11 to F16 carry a 2&nbsp;A link after the as-built changes?</dd></div>
+              <div><dt>Answer</dt><dd class="qa__answer">Three: F11, F15 and F16. F15 was changed to T&nbsp;2&nbsp;A on the redline.</dd></div>
+              <div><dt>Source</dt><dd>As-built redline, scanned, page 1</dd></div>
+            </dl>
+          </li>
+          <li class="slide">
+            <div class="slide__paper"><img src="assets/img/warranty-chart.webp" width="1300" height="825" loading="lazy" decoding="async" alt="Stacked column chart of warranty cost per quarter and region in 2025; the East region falls from 16.9 thousand euros in Q3 to 13.4 thousand euros in Q4."></div>
+            <dl class="qa">
+              <div><dt>Asked</dt><dd>Which region's warranty cost fell the most from Q3 to Q4 2025?</dd></div>
+              <div><dt>Answer</dt><dd class="qa__answer">East: from 16.9 to 13.4&nbsp;k€, minus 3.5&nbsp;k€.</dd></div>
+              <div><dt>Source</dt><dd>Field service report 2025, page 12, Fig. 11</dd></div>
+            </dl>
+          </li>
+          <li class="slide">
+            <div class="slide__paper"><img src="assets/img/dimensions-pt300.webp" width="1300" height="491" loading="lazy" decoding="async" alt="Dimension drawing of the PT-300 series with a table of lengths per variant; the PT-3160 is 71 millimetres long."></div>
+            <dl class="qa">
+              <div><dt>Asked</dt><dd>What is the overall length L of the PT-3160?</dd></div>
+              <div><dt>Answer</dt><dd class="qa__answer">71&nbsp;mm</dd></div>
+              <div><dt>Source</dt><dd>PT-300 datasheet, page 3, Fig. 5</dd></div>
+            </dl>
+          </li>
+        </ol>
+        <div class="gallery__bar wrap">
+          <p class="footnote">The documents are fictional, made for testing. Questions and answers are shortened from OptiSentry's recorded output.</p>
+          <div class="paddles" role="group" aria-label="Scroll the examples">
+            <button class="paddle glass" type="button" id="prev" aria-label="Previous example"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6"/></svg></button>
+            <button class="paddle glass" type="button" id="next" aria-label="Next example"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="how section" id="how" data-tone="light" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 id="how-title">Upload once. Ask in plain language. Check the page.</h2>
+          <p>Your team asks the way it talks, in English or German, without learning prompts or choosing a model.</p>
+        </div>
+        <ol class="steps">
+          <li>
+            <span class="steps__n" aria-hidden="true">1</span>
+            <h3>Upload your PDFs</h3>
+            <p>Datasheets, manuals, circuit diagrams, test and service reports, scans. Text and tables are read at once; charts, drawings and scans are transcribed in the background.</p>
+          </li>
+          <li>
+            <span class="steps__n" aria-hidden="true">2</span>
+            <h3>Ask a question</h3>
+            <p>Plain questions, the way your technicians ask them. When the answer needs a second document, a follow-up search fetches it.</p>
+          </li>
+          <li>
+            <span class="steps__n" aria-hidden="true">3</span>
+            <h3>Open the page</h3>
+            <p>Every answer from your documents names its page. Open it next to the answer and check the value before you act on it.</p>
+          </li>
+        </ol>
+
+        <fieldset class="depth">
+          <legend>Choose how deep each answer goes</legend>
+          <div class="segmented glass">
+            <input type="radio" name="depth" id="depth-fast" value="fast">
+            <label for="depth-fast">Fast</label>
+            <input type="radio" name="depth" id="depth-standard" value="standard" checked>
+            <label for="depth-standard">Standard</label>
+            <input type="radio" name="depth" id="depth-max" value="max">
+            <label for="depth-max">Max</label>
+            <span class="segmented__thumb" aria-hidden="true"></span>
+          </div>
+          <div class="depth__text">
+            <p class="depth__fast">A quick lookup in about 8 seconds on our test machine. No page reader, a short reply.</p>
+            <p class="depth__standard">The measured default: reads the chart or drawing on the page and checks the value.</p>
+            <p class="depth__max">For questions with two missing parts: a second follow-up search across your documents.</p>
+          </div>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="library section" id="library" data-tone="light" aria-labelledby="library-title">
+      <div class="wrap library__grid">
+        <div class="library__copy">
+          <h2 id="library-title">More than search. A library that knows which revision counts.</h2>
+          <p>Answers are only as good as the documents behind them. OptiSentry keeps your PDFs in order, so the right version is the one that gets read.</p>
+          <ul class="ticks">
+            <li><strong>Projects with roles.</strong> Each team works with its own documents and its own chats.</li>
+            <li><strong>Approve the current revision.</strong> Superseded versions stay identifiable, and every answer names the document it came from.</li>
+            <li><strong>Read in the background.</strong> Text and tables are ready at once; charts and scans take about 30 seconds per page.</li>
+            <li><strong>Private chats.</strong> Questions and answers stay with the person who asked, on your server.</li>
+          </ul>
+        </div>
+        <figure class="library__panel" aria-labelledby="library-caption">
+          <div class="panel">
+            <div class="panel__head">
+              <span class="panel__title">Test bench TB-200</span>
+              <span class="panel__meta">Service · 5 documents</span>
+            </div>
+            <ul class="docs" id="docs">
+              <li class="doc">
+                <span class="doc__icon" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M3 1.5h9l5 5V22.5H3z"/><path d="M12 1.5v5h5"/></svg></span>
+                <span class="doc__name">PT-300 datasheet<small>DS-PT300-EN · Rev 2 · 3 pages</small></span>
+                <span class="chip chip--ok">Approved</span>
+              </li>
+              <li class="doc doc--old">
+                <span class="doc__icon" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M3 1.5h9l5 5V22.5H3z"/><path d="M12 1.5v5h5"/></svg></span>
+                <span class="doc__name">PT-300 datasheet<small>DS-PT300-EN · Rev 1 · 3 pages</small></span>
+                <span class="chip">Superseded</span>
+              </li>
+              <li class="doc">
+                <span class="doc__icon" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M3 1.5h9l5 5V22.5H3z"/><path d="M12 1.5v5h5"/></svg></span>
+                <span class="doc__name">TB-200 circuit diagrams<small>18 sheets · wiring, I/O</small></span>
+                <span class="chip chip--ok">Read</span>
+              </li>
+              <li class="doc">
+                <span class="doc__icon" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M3 1.5h9l5 5V22.5H3z"/><path d="M12 1.5v5h5"/></svg></span>
+                <span class="doc__name">TB-200 as-built redline<small>Scan · 2 pages · handwritten changes</small></span>
+                <span class="chip chip--ok">Read</span>
+              </li>
+              <li class="doc">
+                <span class="doc__icon" aria-hidden="true"><svg viewBox="0 0 20 24"><path d="M3 1.5h9l5 5V22.5H3z"/><path d="M12 1.5v5h5"/></svg></span>
+                <span class="doc__name">Field service report 2025<small>19 pages · 11 charts</small></span>
+                <span class="chip chip--busy"><span class="chip__dot" aria-hidden="true"></span>Reading charts</span>
+              </li>
+            </ul>
+          </div>
+          <figcaption id="library-caption">Illustration with the fictional demo documents.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="server stage section" id="server" data-tone="dark" aria-labelledby="server-title">
+      <div class="wrap server__grid">
+        <div class="server__copy">
+          <h2 id="server-title">Your server. Your documents. We set it up.</h2>
+          <p class="server__lead">OptiSentry runs on a server in your company. Documents, questions, answers and logs stay on it. Nothing goes to a cloud service, and answering needs no internet connection.</p>
+          <dl class="spec">
+            <div><dt>Runs on</dt><dd>Your server, on your premises</dd></div>
+            <div><dt>Your data</dt><dd>Stays on that server</dd></div>
+            <div><dt>Network</dt><dd>Not needed to answer</dd></div>
+            <div><dt>AI model</dt><dd>Open weights, on your hardware</dd></div>
+          </dl>
+        </div>
+        <ol class="phases">
+          <li><h3>Advice</h3><p>We size a server for your documents and budget and compare offers before you buy.</p></li>
+          <li><h3>Setup</h3><p>We install OptiSentry, load your documents and set up projects and roles.</p></li>
+          <li><h3>Operation</h3><p>Updates and support from us. A stronger graphics card gives faster answers.</p></li>
+          <li><h3>If you stop</h3><p>The server, your documents, the answers and the logs stay yours. Only our software leaves.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="results section" id="results" data-tone="light" aria-labelledby="results-title">
+      <div class="wrap results__grid">
+        <div class="results__copy">
+          <h2 id="results-title">Measured on questions it had never seen.</h2>
+          <p>Before every change we run a fixed set of test questions over our demo documents and count what is right, and the answers that would mislead a technician. The test questions are kept apart from development and run once per version.</p>
+          <p class="fine">Internal test, 16 November 2026: 65 questions over 18 fictional documents (datasheets, circuit diagrams, manuals, service reports, scans). Earlier version: the same system with a smaller 8-billion-parameter model. Times come from a test machine with an 8&nbsp;GB graphics card. Your documents will give different numbers; a pilot measures them.</p>
+        </div>
+        <div class="meter" id="meter">
+          <table>
+            <caption class="visually-hidden">OptiSentry test results, November 2026, compared with the earlier version</caption>
+            <thead><tr><th scope="col">Measure</th><th scope="col">Now</th><th scope="col">Earlier</th></tr></thead>
+            <tbody>
+              <tr>
+                <th scope="row">Correct answers</th>
+                <td><strong>75.4&nbsp;%</strong><span class="bar" aria-hidden="true"><span class="bar__now bar--754"></span><span class="bar__then bar--538"></span></span></td>
+                <td>53.8&nbsp;%<span class="trend trend--up">+21.6 points</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Right page among the first five results</th>
+                <td><strong>91.7&nbsp;%</strong><span class="bar" aria-hidden="true"><span class="bar__now bar--917"></span><span class="bar__then bar--867"></span></span></td>
+                <td>86.7&nbsp;%<span class="trend trend--up">+5.0 points</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Critical errors<small>wrong variant or trap value</small></th>
+                <td><strong>6.2&nbsp;%</strong><span class="bar bar--risk" aria-hidden="true"><span class="bar__now bar--62"></span><span class="bar__then bar--77"></span></span></td>
+                <td>7.7&nbsp;%<span class="trend trend--up">1.5 points fewer</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Median answer time<small>test machine; Fast mode about 8&nbsp;s</small></th>
+                <td><strong>38&nbsp;s</strong><span class="bar bar--time" aria-hidden="true"><span class="bar__now bar--38s"></span><span class="bar__then bar--21s"></span></span></td>
+                <td>21&nbsp;s<span class="trend trend--down">slower, reads more</span></td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="meter__legend" aria-hidden="true"><span class="key key--now"></span>Now <span class="key key--then"></span>Earlier version</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="team section" id="team" data-tone="light" aria-labelledby="team-title">
+      <div class="wrap team__grid">
+        <div class="team__head">
+          <h2 id="team-title">We are Kilian and Essa. <span>You talk to us, not to a sales team.</span></h2>
+          <p>OptiSentry is a young company from Munich. The two people who build it are the two people you work with.</p>
+          <dl class="direct">
+            <div><dt>Write to us</dt><dd><a href="mailto:optisentry@gmail.com">optisentry@gmail.com</a></dd></div>
+            <div><dt>Call Kilian</dt><dd><a href="tel:+491774562902">+49 177 4562902</a></dd></div>
+            <div><dt>Based in</dt><dd>Munich, Germany</dd></div>
+          </dl>
+        </div>
+        <article class="letter" aria-label="A note from the founders">
+          <p class="letter__open">In industry, many important values are not in running text. They sit in charts, circuit diagrams, drawings and scanned reports.</p>
+          <p>Finding them costs technicians and engineers time every day, and many companies may not send these documents to a cloud AI. That is the problem we work on.</p>
+          <p>Before we built the answer pipeline, we measured when it pays to read the page image instead of only the text: 1,658 questions over 313 documents and 20,395 pages. How OptiSentry decides when to look at the page itself is built on that study.</p>
+          <p>In a pilot you get the two of us. We set up your documents, answer your team's questions and write down what works and what does not.</p>
+          <div class="letter__sign">
+            <figure class="person">
+              <span class="person__photo" aria-hidden="true">KM</span>
+              <figcaption><strong>Kilian Maier</strong><span>Answer pipeline and testing</span></figcaption>
+            </figure>
+            <figure class="person">
+              <span class="person__photo" aria-hidden="true">EA</span>
+              <figcaption><strong>Essa Ahmad</strong><span>Workspace and security</span></figcaption>
+            </figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="pilot section" id="pilot" data-tone="light" aria-labelledby="pilot-title">
+      <div class="wrap">
+        <div class="pilot__card">
+          <div class="pilot__copy">
+            <h2 id="pilot-title">Be one of our first pilot partners.</h2>
+            <p class="pilot__lead">Bring a set of your PDFs and the questions your team really asks, from service, engineering or quality. We run them through OptiSentry with you and measure the answers, page by page.</p>
+            <p class="pilot__terms"><strong>One month, free of charge, no commitment.</strong> We take on a few partners at a time, so each one gets our full attention. Early partners help decide which documents and workflows OptiSentry handles next.</p>
+            <div class="actions">
+              <a class="btn btn--primary" href="mailto:optisentry@gmail.com?subject=Pilot%20partner%3A%20OptiSentry&amp;body=Hi%20Kilian%20and%20Essa%2C%0D%0A%0D%0Awe%20would%20like%20to%20talk%20about%20a%20pilot.%0D%0A%0D%0ACompany%3A%20%0D%0ATeam%20(service%2C%20engineering%20or%20quality)%3A%20%0D%0ATypical%20documents%3A%20%0D%0AA%20question%20we%20often%20search%20for%3A%20%0D%0A%0D%0ABest%20regards%2C%0D%0A">Become a pilot partner</a>
+              <a class="text-link" href="mailto:optisentry@gmail.com">optisentry@gmail.com</a>
+            </div>
+            <p class="pilot__direct">Your message goes straight to Kilian and Essa. One of us answers.</p>
+          </div>
+          <ol class="timeline">
+            <li><h3>A 20-minute call</h3><p>Which documents you work with and which questions cost your team time. No slides.</p></li>
+            <li><h3>Your documents, set up</h3><p>A set of your PDFs goes into OptiSentry, with the questions your team asks.</p></li>
+            <li><h3>A month of real use</h3><p>Your team asks, checks the page and tells us where it helps and where it does not.</p></li>
+            <li><h3>A measured result</h3><p>Correct answers, time per lookup, and every miss, written down for you to keep.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq section" id="faq" data-tone="light" aria-labelledby="faq-title">
+      <div class="wrap narrow">
+        <h2 id="faq-title">Questions we hear first.</h2>
+        <div class="faq__list">
+          <details>
+            <summary>Does any of our data leave the company?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+            <p>No. OptiSentry runs on your own server. Documents, questions, answers and logs stay there, and answering needs no internet connection.</p>
+          </details>
+          <details>
+            <summary>Which documents does it read?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+            <p>PDFs: datasheets, manuals, circuit diagrams, drawings, test and service reports, and scans, in English or German. Charts, drawings and scans are transcribed in the background after upload.</p>
+          </details>
+          <details>
+            <summary>How reliable are the answers?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+            <p>On 65 test questions it had never seen, 75.4&nbsp;% of the answers were correct and 6.2&nbsp;% were critical errors. That is why every answer from your documents names its page: check the value there before you act on it.</p>
+          </details>
+          <details>
+            <summary>What kind of server do we need?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+            <p>A server with a current graphics card and enough memory for the AI model. We size it for your documents and budget and compare offers before you buy. Our measurements ran on modest hardware with an 8&nbsp;GB graphics card; a stronger one answers faster.</p>
+          </details>
+          <details>
+            <summary>What happens if we stop?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+            <p>The server stays yours, with your documents, the answers and the logs. We remove our software; nothing is locked in.</p>
+          </details>
+          <details>
+            <summary>What does the pilot cost?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+            <p>Nothing. The pilot runs for one month without commitment. At the end you get the measured result and decide whether a server of your own makes sense.</p>
+          </details>
+          <details>
+            <summary>How is this different from ChatGPT or Copilot?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+            <p>Those are general assistants in the cloud. OptiSentry does one thing: answers from your technical documents, including values in charts, drawings and scans, with the page as proof, on a server your company owns. We have not compared them on the same documents, so we do not claim to be better; a pilot on your documents shows what OptiSentry does.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="close stage section" id="contact" data-tone="dark" aria-labelledby="close-title">
+      <div class="wrap narrow close__inner">
+        <img class="close__mark" src="assets/brand/compass.svg" alt="" width="64" height="64" loading="lazy">
+        <h2 id="close-title">Send us one question your team searched for last week.</h2>
+        <p>We will show you what OptiSentry finds, and on which page. Built in Munich by Essa Ahmad and Kilian Maier.</p>
+        <div class="actions actions--center">
+          <a class="btn btn--primary" href="mailto:optisentry@gmail.com?subject=A%20question%20for%20OptiSentry&amp;body=Hi%20Kilian%20and%20Essa%2C%0D%0A%0D%0Ahere%20is%20a%20question%20our%20team%20searched%20for%20recently%3A%0D%0A%0D%0A%0D%0AThe%20answer%20is%20usually%20in%20(type%20of%20document)%3A%20%0D%0A%0D%0ABest%20regards%2C%0D%0A">Send a question</a>
+          <a class="btn btn--glass glass glass--dark" href="#pilot">About the pilot</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" data-tone="light">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="#top" aria-label="OptiSentry, back to top"><img src="assets/brand/compass.svg" alt="" width="28" height="28"><span>OptiSentry</span></a>
+        <p>Answers from your technical documents, with the page to prove it. Munich, Germany.</p>
+      </div>
+      <ul class="footer__links">
+        <li><a href="mailto:optisentry@gmail.com">optisentry@gmail.com</a></li>
+        <li><a href="impressum.html">Impressum</a></li>
+        <li><a href="datenschutz.html">Datenschutz</a></li>
+      </ul>
+    </div>
+    <div class="wrap footer__base">
+      <span>© 2026 OptiSentry, Kilian Maier</span>
+      <span>This site sets no cookies and loads nothing from third parties. The demo documents shown are fictional.</span>
+    </div>
+  </footer>
+
+  <div class="dock" id="dock" aria-hidden="true">
+    <a class="dock__pill glass" href="#pilot" tabindex="-1"><span class="btn btn--primary btn--small">Become a pilot partner</span><span class="dock__note">Free, one month</span></a>
+  </div>
+</body>
+</html>

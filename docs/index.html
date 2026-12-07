@@ -22,9 +22,9 @@
   <link rel="icon" href="assets/brand/compass.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
   <link rel="preload" href="assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/site.css?v=1">
-  <script src="assets/boot.js?v=1"></script>
-  <script src="assets/main.js?v=1" defer></script>
+  <link rel="stylesheet" href="assets/site.css?v=2">
+  <script src="assets/boot.js?v=2"></script>
+  <script src="assets/main.js?v=2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -221,10 +221,10 @@
           <h2 id="library-title">More than search. A library that knows which revision counts.</h2>
           <p>Answers are only as good as the documents behind them. OptiSentry keeps your PDFs in order, so the right version is the one that gets read.</p>
           <ul class="ticks">
-            <li><strong>Projects with roles.</strong> Each team works with its own documents and its own chats.</li>
+            <li><strong>Projects.</strong> Documents and chats are grouped by machine, customer or topic.</li>
             <li><strong>Approve the current revision.</strong> Superseded versions stay identifiable, and every answer names the document it came from.</li>
             <li><strong>Read in the background.</strong> Text and tables are ready at once; charts and scans take about 30 seconds per page.</li>
-            <li><strong>Private chats.</strong> Questions and answers stay with the person who asked, on your server.</li>
+            <li><strong>Choose the depth.</strong> Each chat can answer fast or read the page closely, depending on the question.</li>
           </ul>
         </div>
         <figure class="library__panel" aria-labelledby="library-caption">
@@ -280,7 +280,7 @@
         </div>
         <ol class="phases">
           <li><h3>Advice</h3><p>We size a server for your documents and budget and compare offers before you buy.</p></li>
-          <li><h3>Setup</h3><p>We install OptiSentry, load your documents and set up projects and roles.</p></li>
+          <li><h3>Setup</h3><p>We install OptiSentry, load your documents and set up your projects.</p></li>
           <li><h3>Operation</h3><p>Updates and support from us. A stronger graphics card gives faster answers.</p></li>
           <li><h3>If you stop</h3><p>The server, your documents, the answers and the logs stay yours. Only our software leaves.</p></li>
         </ol>
@@ -338,9 +338,8 @@
           </dl>
         </div>
         <article class="letter" aria-label="A note from the founders">
-          <p class="letter__open">In industry, many important values are not in running text. They sit in charts, circuit diagrams, drawings and scanned reports.</p>
-          <p>Finding them costs technicians and engineers time every day, and many companies may not send these documents to a cloud AI. That is the problem we work on.</p>
-          <p>Before we built the answer pipeline, we measured when it pays to read the page image instead of only the text: 1,658 questions over 313 documents and 20,395 pages. How OptiSentry decides when to look at the page itself is built on that study.</p>
+          <p class="letter__open">Before we built the answer pipeline, we measured when it pays to read the page image instead of only the text: 1,658 questions over 313 documents and 20,395 pages.</p>
+          <p>How OptiSentry decides when to look at the page itself is built on that study. It is why the answer in the chart on page 2 gets found, and why every answer shows its page.</p>
           <p>In a pilot you get the two of us. We set up your documents, answer your team's questions and write down what works and what does not.</p>
           <div class="letter__sign">
             <figure class="person">
@@ -349,7 +348,7 @@
             </figure>
             <figure class="person">
               <span class="person__photo" aria-hidden="true">EA</span>
-              <figcaption><strong>Essa Ahmad</strong><span>Workspace and security</span></figcaption>
+              <figcaption><strong>Essa Ahmad</strong><span>Document library and security</span></figcaption>
             </figure>
           </div>
         </article>
@@ -408,6 +407,10 @@
             <p>Nothing. The pilot runs for one month without commitment. At the end you get the measured result and decide whether a server of your own makes sense.</p>
           </details>
           <details>
+            <summary>Where do our documents go during the pilot?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
+            <p>Nowhere outside your company. For the pilot we set OptiSentry up on a machine at your site, so your PDFs stay in your network. We sign an NDA before we see any document if you want one.</p>
+          </details>
+          <details>
             <summary>How is this different from ChatGPT or Copilot?<svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 8 5 5 5-5"/></svg></summary>
             <p>Those are general assistants in the cloud. OptiSentry does one thing: answers from your technical documents, including values in charts, drawings and scans, with the page as proof, on a server your company owns. We have not compared them on the same documents, so we do not claim to be better; a pilot on your documents shows what OptiSentry does.</p>
           </details>
@@ -446,8 +449,8 @@
     </div>
   </footer>
 
-  <div class="dock" id="dock" aria-hidden="true">
+  <aside class="dock" id="dock" aria-label="Pilot shortcut" aria-hidden="true">
     <a class="dock__pill glass" href="#pilot" tabindex="-1"><span class="btn btn--primary btn--small">Become a pilot partner</span><span class="dock__note">Free, one month</span></a>
-  </div>
+  </aside>
 </body>
 </html>
